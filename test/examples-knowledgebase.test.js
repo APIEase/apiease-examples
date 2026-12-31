@@ -267,7 +267,7 @@ test('CLI build/check works outside the repo; missing and stale checks write not
   assert.equal((await fs.readdir(directory)).filter((file) => file.endsWith('.tmp')).length, 0);
 });
 
-test('real bundle enrolls discount and product-import knowledge and excludes setup/reference material', async () => {
+test('real bundle enrolls selected examples and excludes setup/reference material', async () => {
   const result = await generateKnowledgeBaseText();
   const selected = JSON.parse(await fs.readFile(path.join(repoRoot, 'docs/knowledgebase/examples.json'), 'utf8'));
   assert.deepEqual(selected.examples.map((entry) => entry.path), [
@@ -275,8 +275,9 @@ test('real bundle enrolls discount and product-import knowledge and excludes set
     'examples/shopify/products/import-between-stores',
     'examples/shopify/products/import-between-stores/source',
     'examples/shopify/products/import-between-stores/destination',
+    'examples/shopify/storefront-get-response',
   ]);
-  assert.equal(result.sectionCount, 62);
+  assert.equal(result.sectionCount, 63);
   const sources = result.text.match(/^https:\/\/github[^\n]+/gm);
   assert.deepEqual(sources, selected.examples.flatMap((entry) => entry.files.map((file) =>
     `${SOURCE_ROOT}${entry.path}/${file}`)));
