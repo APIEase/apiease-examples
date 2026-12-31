@@ -81,6 +81,12 @@
         "resources/requests/filter-product-list.json",
         "resources/requests/staging-product-import-connection.json"
       ]
+    },
+    {
+      "path": "examples/shopify/storefront-get-response",
+      "files": [
+        "README.md"
+      ]
     }
   ]
 }
